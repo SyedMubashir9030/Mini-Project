@@ -1,0 +1,69 @@
+:root { 
+    --neon-green: #39FF14; 
+    --bg-black: #0a0a0a; 
+    --dim-green: #003300;
+}
+
+body { 
+    background-color: var(--bg-black); 
+    color: var(--neon-green); 
+    font-family: 'Courier New', Courier, monospace;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    height: 100vh; 
+    margin: 0; 
+    overflow: hidden;
+}
+
+#terminal {
+    border: 2px solid var(--neon-green);
+    padding: 30px; 
+    width: 85%; 
+    max-width: 700px;
+    box-shadow: 0 0 20px var(--dim-green);
+    background: rgba(10, 10, 10, 0.9);
+    position: relative;
+}
+
+/* Responsiveness for TVs and Laptops [cite: 10, 11] */
+@media (min-width: 1024px) {
+    #terminal { max-width: 60%; font-size: 1.4rem; }
+    input, button { font-size: 1.2rem; }
+}
+
+h1 { font-size: 1.8rem; text-align: center; margin-bottom: 10px; }
+
+input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--neon-green);
+    color: var(--neon-green);
+    width: 100%;
+    padding: 10px 0;
+    margin: 20px 0;
+    outline: none;
+}
+
+button {
+    background: var(--neon-green);
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover { background: #2ecc71; }
+
+#status-bar { margin-top: 30px; font-size: 0.8rem; border-top: 1px solid var(--dim-green); padding-top: 10px; }
+
+.glitch { animation: glitch 1.5s infinite; }
+@keyframes glitch {
+    0% { transform: skew(0deg); }
+    20% { transform: skew(-2deg); }
+    21% { transform: skew(5deg); }
+    25% { transform: skew(0deg); }
+    100% { transform: skew(0deg); }
+}
